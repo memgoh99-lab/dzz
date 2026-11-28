@@ -1,0 +1,74 @@
+﻿#include <iostream>
+
+int n{};
+
+int read_array_length(int& n) {
+    std::cin >> n;
+    return n;
+}
+
+
+int* memory_allocation(int size) {
+    return new int[size];
+}
+
+void read(int* arr, int size) {
+    for (int i{}; i < size; ++i) {
+        std::cin >> arr[i];
+    }
+}
+
+void print(int* arr, int size) {
+    for (int* ptr = arr; ptr != arr + size; ptr++) {
+        std::cout << *ptr << ' ';
+    }
+    std::cout << '\n';
+}
+
+
+int* make_positive_array(int* begin, int* end, int& size) {
+    int* res = new int[end - begin];
+    int* old_ptr = begin;
+    int* new_ptr = res;
+    while (old_ptr != end) {
+        if (*old_ptr > 0) {
+            *new_ptr = *old_ptr;
+            ++new_ptr;
+        }
+        ++old_ptr;
+    }
+    size = new_ptr - res;
+    return res;
+}
+
+void memory_deletes(int*& arr) {
+    delete[] arr;
+    arr = nullptr;
+}
+
+//TASK 1
+
+
+int main() {
+
+
+    std::cout << "Enter length of array: ";
+
+    read_array_length(n);
+
+    int* arr = memory_allocation(n);
+
+    std::cout << "Enter array: ";
+
+    read(arr, n);
+
+    print(arr, n);
+
+    int* positive = make_positive_array(arr, arr + n, n);
+
+    print(positive, n);
+
+    memory_deletes(arr);
+    memory_deletes(positive);
+
+}
