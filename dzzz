@@ -1,0 +1,98 @@
+﻿#include <iostream>
+
+void print_matrix(int** matrix, int rows, int cols, const std::string& message = " ") {
+    if (!message.empty()) {
+        std::cout << message << '\n';
+
+    }
+    for (int i{}; i < rows; ++i) {
+        for (int j{}; j < cols; ++j) {
+            std::cout << matrix[i][j] << ' ';
+        }
+        std::cout << '\n';
+
+    }
+
+}
+
+int** memory_allocation(int rows, int cols) {
+    int** matrix = new int* [rows];
+
+    for (int i{}; i < cols; ++i) {
+        matrix[i] = new int[cols];
+    }
+    return matrix;
+}
+
+void read_matrix(int** matrix, int rows, int cols, std::istream& stream = std::cin) {
+    for (int i{}; i < rows; ++i) {
+        for (int j{}; j < cols; ++j) {
+            stream >> matrix[i][j];
+        }
+    }
+}
+
+void memory_deallocation(int** matrix, int rows, int cols) {
+    for (int i{}; i < cols; ++i) {
+        delete[] matrix[i];
+    }
+    delete[] matrix;
+    matrix = nullptr;
+}
+
+//Task 1
+
+int found_col_min(int** matrix, int rows, int cols) {
+    int min_num = matrix[0][cols];
+    for (int i{}; i < rows; ++i) {
+        if (matrix[i][cols] < min_num) {
+            min_num = matrix[i][cols];
+        }
+    }
+    return min_num;
+}
+
+//Task 2
+
+void transpose_matrix(int** matrix, int rows, int cols, int** transposed) {
+    for (int i{}; i < rows; ++i) {
+        for (int j{}; j < cols; ++j) {
+            transposed[j][i] = matrix[i][j];
+        }
+    }
+}
+
+//Task 3
+
+bool is_simmetrical(int** matrix, int rows, int cols) {
+    for (int i{}; i < rows; ++i) {
+        for (int j{}; j < cols; ++j) {
+            if (matrix[j][i] != matrix[i][j]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+int main() {
+    const int rows{ 4 }, cols{ 4 };
+
+    int** matrix = memory_allocation(rows, cols);
+
+    std::cout << "enter matrix: (" << rows << 'x' << cols << ")\n";
+    read_matrix(matrix, rows, cols);
+    std::cout << '\n';
+    print_matrix(matrix, rows, cols, "Your matrix:");
+    std::cout << '\n';
+
+    //Task 3
+
+    if (is_simmetrical(matrix, rows, cols) == true) {
+        std::cout << "Matrix is simmetrical";
+    }
+    else{
+        std::cout << "Matrix is not simmetrical";
+    }
+    memory_deallocation(matrix, rows, cols);
+}
